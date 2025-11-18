@@ -1,0 +1,27 @@
+services:
+  greenplum:
+    image: lyasper/greenplum:6
+    container_name: greenplum
+    hostname: greenplum
+    restart: unless-stopped
+    ports:
+      - "5432:5432"   # внешний порт для подключения к Greenplum (как к Postgres)
+    volumes:
+      - greenplum_data:/data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse
+    hostname: clickhouse
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+
+volumes:
+  greenplum_data:
+  clickhouse_data:
+  clickhouse_logs:
